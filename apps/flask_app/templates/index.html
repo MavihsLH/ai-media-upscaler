@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Media Upscaler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load available models data for JS -->
+    <script>
+        const AVAILABLE_MODELS = {{ models|tojson }};
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Media Upscaler</h1>
+            <p class="subtitle">Enhance your images and videos instantly using advanced AI models.</p>
+        </header>
+
+        <main>
+            <form id="upscaleForm" enctype="multipart/form-data">
+                
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" name="file" id="fileInput" accept="image/*,video/*" hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-text">Click to browse or drag and drop</p>
+                        <p class="upload-hint">Supports PNG, JPG, MP4, AVI, MKV</p>
+                        <p id="fileNameDisplay" class="file-name-display"></p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label for="modelSelect">AI Model</label>
+                        <select name="model" id="modelSelect">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Scale Factor</label>
+                        <div class="scale-buttons" id="scaleButtons">
+                            <button type="button" class="scale-btn" data-scale="2">2x</button>
+                            <button type="button" class="scale-btn" data-scale="3">3x</button>
+                            <button type="button" class="scale-btn" data-scale="4">4x</button>
+                            <button type="button" class="scale-btn" data-scale="8">8x</button>
+                            <input type="hidden" name="scale" id="scaleInput" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="primary-btn" disabled>Upscale Media</button>
+            </form>
+
+            <!-- Progress Area -->
+            <div id="progressContainer" class="progress-container hidden">
+                <div class="progress-bar-wrapper">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPercentage">0%</span>
+                    <span id="progressStatus">Starting...</span>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div id="resultContainer" class="result-container hidden">
+                <h2>Processing Complete!</h2>
+                <a id="downloadBtn" href="#" class="primary-btn download-btn">Download Result</a>
+            </div>
+
+            <!-- Error Area -->
+            <div id="errorContainer" class="error-container hidden">
+                <p id="errorText"></p>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
