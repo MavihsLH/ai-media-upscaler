@@ -1,7 +1,7 @@
 import torch, os, sys, cv2, shutil
 from tqdm import tqdm
 from PIL import Image
-from moviepy.editor import VideoFileClip, ImageSequenceClip
+from moviepy import VideoFileClip, ImageSequenceClip
 
 # Add lib/ to path for RealESRGAN import
 APP_DIR = os.path.abspath(os.path.dirname(__file__))

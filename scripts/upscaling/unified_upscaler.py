@@ -4,7 +4,7 @@ import cv2
 import torch
 import numpy as np
 from PIL import Image
-from moviepy.editor import VideoFileClip, ImageSequenceClip
+from moviepy import VideoFileClip, ImageSequenceClip
 from cv2 import dnn_superres
 
 # Project root (2 levels up from scripts/upscaling/)

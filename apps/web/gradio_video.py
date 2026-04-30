@@ -3,7 +3,7 @@ import sys
 import cv2
 import torch
 import gradio as gr
-from moviepy.editor import VideoFileClip, ImageSequenceClip
+from moviepy import VideoFileClip, ImageSequenceClip
 from PIL import Image
 import numpy as np
 

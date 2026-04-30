@@ -2,7 +2,7 @@ import os
 import sys
 import cv2
 import torch
-from moviepy.editor import VideoFileClip, ImageSequenceClip
+from moviepy import VideoFileClip, ImageSequenceClip
 from tqdm import tqdm
 from PIL import Image
 import numpy as np

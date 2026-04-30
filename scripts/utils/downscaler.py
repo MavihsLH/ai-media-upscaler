@@ -1,6 +1,6 @@
 import os
 import cv2
-from moviepy.editor import VideoFileClip
+from moviepy import VideoFileClip
 import numpy as np
 
 # Project root (2 levels up from scripts/utils/)
